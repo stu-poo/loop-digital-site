@@ -22,5 +22,5 @@ Not in this repo: `preview/` (client demo pages with client photos) stays on the
      folder permissions so nginx can read everything.
 
 ## Work page images
-16:10 JPGs, 1200×750, named to match each card's `data-img`. Concept designs carry a "Concept design"
-tag in the image and a "Concept" badge on the card.
+16:10 JPGs, 1200×750, named to match each card's `data-img`, with 1600×1000 versions in `img/work/large/`
+for the click-to-enlarge viewer.

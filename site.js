@@ -85,11 +85,10 @@ document.querySelectorAll('.thumb[data-img]').forEach(function (t) {
   function fromThumb(t) {
     var card = t.closest('.work-card');
     var title = card ? card.querySelector('h3') : null;
-    var concept = card && /Concept/.test(card.querySelector('.badges') ? card.querySelector('.badges').textContent : '');
     return {
       src: t.dataset.img,
       alt: t.dataset.alt || '',
-      caption: (title ? title.textContent : (t.dataset.alt || '')) + (concept ? ' (concept design)' : '')
+      caption: title ? title.textContent : (t.dataset.alt || '')
     };
   }
 
