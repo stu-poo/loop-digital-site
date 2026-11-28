@@ -1,13 +1,26 @@
 # Loop Digital website
 
-Source for loopdigital.co.nz (served from the Hostinger VPS).
+Source for [loopdigital.co.nz](https://loopdigital.co.nz). Plain static HTML/CSS/JS, served by the
+`loop-site-web-1` nginx container on the Hostinger VPS from `/docker/loop-site/site`.
 
-Right now this repo holds the Work page images (`img/work/`) and a one-off patch
-(`deploy/patch_work.py`) that adds seven concept cards and the PooPals case-study image to `work.html`.
-The rest of the site still lives only on the VPS; next step is to commit it here so every change goes
-through git.
+| Path | Page |
+|---|---|
+| `index.html` | Home |
+| `work.html` | Our work (cards load images from `img/work/<name>.jpg`) |
+| `start/index.html` | Website Starter questionnaire (posts to Web3Forms) |
+| `thanks.html` | Form thank-you page |
+| `styles.css`, `site.js` | Shared styles and scripts |
 
-## Deploy the Work page update (on the VPS)
-    git clone https://github.com/stu-poo/loop-digital-site /tmp/loop-site
-    cp /tmp/loop-site/img/work/*.jpg <web root>/img/work/
-    python3 /tmp/loop-site/deploy/patch_work.py <web root>
+Not in this repo: `preview/` (client demo pages with client photos) stays on the server only.
+
+## Making a change
+1. Branch, edit, open a PR. Check the page locally by opening the HTML file in a browser.
+2. Merge to `main` when it looks right.
+3. On the VPS (hPanel → VPS → Web console): `bash /root/loop-digital-site/deploy/deploy.sh`
+   - First time only, clone it: `git clone https://github.com/stu-poo/loop-digital-site /root/loop-digital-site`
+   - The script backs up the live site to `/root/loop-site-backups/<timestamp>` before copying, and fixes
+     folder permissions so nginx can read everything.
+
+## Work page images
+16:10 JPGs, 1200×750, named to match each card's `data-img`. Concept designs carry a "Concept design"
+tag in the image and a "Concept" badge on the card.

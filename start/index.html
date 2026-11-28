@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Starter – Loop Digital</title>
+<meta name="description" content="Answer a few simple questions about your business so we can start planning your website together. No need to have it all figured out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16233f; --navy-2:#2a3a5e; --orange:#f28a1e; --orange-d:#d9740c; --gold:#e8b54a;
+    --bg:#f6f4f0; --card:#ffffff; --line:#e4e0d8; --muted:#6b7280; --ok:#1f8a5b;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0}
+  body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--navy);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--orange-d)}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+  header.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.01em;color:var(--navy);text-decoration:none}
+  .logo svg{width:44px;height:24px}
+  .save-note{font-size:.8rem;color:var(--muted)}
+
+  .progress{margin:0 0 18px}
+  .progress-top{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:6px}
+  .bar{height:8px;background:#e9e5dd;border-radius:99px;overflow:hidden}
+  .bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:99px;transition:width .35s ease}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;box-shadow:0 6px 24px rgba(22,35,63,.06)}
+  @media (min-width:640px){.card{padding:36px 40px}}
+  .eyebrow{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--orange-d);margin:0 0 6px}
+  h1,h2{margin:0 0 8px;line-height:1.2;letter-spacing:-.02em}
+  h1{font-size:1.9rem}
+  h2{font-size:1.5rem}
+  .lead{color:var(--navy-2);margin:0 0 22px}
+  .step{display:none;animation:fade .3s ease}
+  .step.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .q{margin:0 0 22px}
+  .q>label,.q>.label{display:block;font-weight:700;margin-bottom:4px}
+  .hint{display:block;font-size:.86rem;color:var(--muted);margin:0 0 8px;font-weight:400}
+  input[type=text],input[type=email],input[type=tel],input[type=url],textarea{
+    width:100%;font:inherit;font-size:1rem;color:var(--navy);background:#fcfbf9;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;transition:border-color .15s, box-shadow .15s}
+  textarea{min-height:96px;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(242,138,30,.18);background:#fff}
+  ::placeholder{color:#a3a3a3}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fcfbf9;cursor:pointer;font-size:.93rem;font-weight:500;user-select:none;transition:all .15s}
+  .chip span:hover{border-color:#cfc8bb}
+  .chip input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+  .chip input:focus-visible+span{box-shadow:0 0 0 3px rgba(242,138,30,.35)}
+
+  .row{display:grid;gap:10px}
+  @media (min-width:560px){.row.two{grid-template-columns:1fr 1fr}}
+  .site-row{display:grid;gap:8px;grid-template-columns:1fr;padding:12px;border:1px dashed var(--line);border-radius:12px;margin-bottom:10px}
+  @media (min-width:560px){.site-row{grid-template-columns:1fr 1.2fr}}
+
+  .colours{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+  .colours label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8rem;color:var(--muted);font-weight:500}
+  .colours input[type=color]{width:56px;height:56px;border:1.5px solid var(--line);border-radius:12px;padding:3px;background:#fff;cursor:pointer}
+  .reveal{display:none;margin-top:10px}
+  .reveal.show{display:block}
+
+  .reassure{display:flex;gap:12px;align-items:flex-start;background:#fff7ec;border:1px solid #f6dcb6;border-radius:12px;padding:14px 16px;margin:0 0 22px;font-size:.93rem}
+  .reassure b{display:block;margin-bottom:2px}
+  .list-ticks{list-style:none;padding:0;margin:0 0 24px}
+  .list-ticks li{padding-left:30px;position:relative;margin:0 0 10px}
+  .list-ticks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:700;font-size:1rem;border-radius:12px;padding:13px 22px;cursor:pointer;border:1.5px solid transparent;transition:all .15s}
+  .btn-primary{background:var(--orange);color:#fff;border-color:var(--orange)}
+  .btn-primary:hover{background:var(--orange-d);border-color:var(--orange-d)}
+  .btn-primary:disabled{opacity:.6;cursor:wait}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--navy)}
+  .btn-link{background:none;border:none;color:var(--muted);font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer;padding:6px}
+  .nav .right{display:flex;align-items:center;gap:6px;margin-left:auto}
+  .btn-big{width:100%;padding:16px 22px;font-size:1.05rem}
+
+  .err{color:#b42318;font-size:.88rem;margin-top:6px;display:none}
+  .err.show{display:block}
+  .btn,.btn-link{white-space:nowrap}
+  @media (max-width:480px){
+    .nav .btn{padding:12px 16px;font-size:.95rem}
+    .nav .btn-link{font-size:.85rem;padding:4px}
+  }
+  .q>label.consent{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;font-weight:500}
+  .consent input{margin-top:4px;width:18px;height:18px;accent-color:var(--orange)}
+  .privacy{font-size:.82rem;color:var(--muted);margin-top:14px}
+
+  .summary{background:#fcfbf9;border:1px solid var(--line);border-radius:12px;padding:16px 18px;white-space:pre-wrap;font-size:.88rem;max-height:340px;overflow:auto;margin:14px 0}
+  .done-icon{width:64px;height:64px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin-bottom:16px}
+  .demo-banner{font-size:.8rem;background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;margin-bottom:14px;display:none}
+  .demo-banner.show{display:block}
+  footer{text-align:center;font-size:.8rem;color:var(--muted);margin-top:22px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <!-- Swap this placeholder mark for the real Loop Digital logo file -->
+    <a class="logo" href="/" aria-label="Loop Digital home">
+      <svg viewBox="0 0 44 24" aria-hidden="true"><path d="M22 12c-4-5.5-7-8-11-8a8 8 0 0 0 0 16c4 0 7-2.5 11-8zm0 0c4 5.5 7 8 11 8a8 8 0 0 0 0-16c-4 0-7 2.5-11 8z" fill="none" stroke="#f28a1e" stroke-width="4" stroke-linecap="round"/></svg>
+      Loop Digital
+    </a>
+    <span class="save-note" id="saveNote">Your answers save as you go</span>
+  </header>
+
+  <div class="progress" id="progress" hidden>
+    <div class="progress-top"><span id="stepLabel">Step 1 of 7</span><span id="stepName"></span></div>
+    <div class="bar"><span id="barFill"></span></div>
+  </div>
+
+  <form class="card" id="wizard" novalidate>
+    <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <!-- STEP 0: WELCOME -->
+    <section class="step active" data-step="0" data-name="Welcome">
+      <p class="eyebrow">Website Starter</p>
+      <h1>Let's get your website started</h1>
+      <p class="lead">Most people we work with only have a rough idea of what they want. That's completely normal, and it's exactly where we like to start.</p>
+
+      <div class="reassure">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f28a1e"/><path d="M12 7v6m0 3.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div><b>You don't need all the answers.</b>Skip anything you're unsure about. Rough notes are perfect. This is just a starting point for a conversation, not a test.</div>
+      </div>
+
+      <ul class="list-ticks">
+        <li>About 5–10 minutes, one short step at a time</li>
+        <li>Tell us about your business, what you have already and what you like</li>
+        <li>We'll read it before we talk, so the chat is quicker and more useful</li>
+      </ul>
+
+      <button type="button" class="btn btn-primary btn-big" data-next>Let's start →</button>
+    </section>
+
+    <!-- STEP 1: BUSINESS -->
+    <section class="step" data-step="1" data-name="Your business">
+      <p class="eyebrow">Step 1 · Your business</p>
+      <h2>Tell us a bit about your business</h2>
+      <p class="lead">Just the basics. Short answers are fine.</p>
+
+      <div class="q">
+        <label for="bizName">What's your business called?</label>
+        <span class="hint">If you haven't picked a name yet, just say so.</span>
+        <input type="text" id="bizName" name="Business name" placeholder="e.g. Harbourside Plumbing">
+      </div>
+
+      <div class="q">
+        <span class="label">What kind of business is it?</span>
+        <div class="chips" data-single id="bizType">
+          <label class="chip"><input type="radio" name="Business type" value="Tradie / home services"><span>🔧 Tradie / home services</span></label>
+          <label class="chip"><input type="radio" name="Business type" value="Food, baking or catering"><span>🎂 Food, baking or catering</span></label>
+          <label class="chip"><input type="radio" name="Business type" value="Bar, café or restaurant"><span>🍸 Bar, café or restaurant</span></label>
+          <label class="chip"><input type="radio" name="Business type" value="Health, beauty or wellness"><span>💆 Health, beauty or wellness</span></label>
+          <label class="chip"><input type="radio" name="Business type" value="Shop / products"><span>🛍️ Shop / products</span></label>
+          <label class="chip"><input type="radio" name="Business type" value="Professional services"><span>💼 Professional services</span></label>
+          <label class="chip"><input type="radio" name="Business type" value="Automotive"><span>🚗 Automotive</span></label>
+          <label class="chip"><input type="radio" name="Business type" value="Fitness or coaching"><span>🏋️ Fitness or coaching</span></label>
+          <label class="chip"><input type="radio" name="Business type" value="Pets and animals"><span>🐾 Pets and animals</span></label>
+          <label class="chip"><input type="radio" name="Business type" value="Creative or events"><span>📸 Creative or events</span></label>
+          <label class="chip"><input type="radio" name="Business type" value="Accommodation or tourism"><span>🏡 Accommodation or tourism</span></label>
+          <label class="chip"><input type="radio" name="Business type" value="Something else"><span>✨ Something else</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label for="oneLiner">In one sentence, what do you do?</label>
+        <span class="hint">Say it the way you'd explain it to a friend.</span>
+        <textarea id="oneLiner" name="What we do" rows="2" placeholder="e.g. We help [who] with [what] in [where]"></textarea>
+      </div>
+
+      <div class="row two">
+        <div class="q">
+          <label for="area">Where are you, or where do you work?</label>
+          <input type="text" id="area" name="Location / area served" placeholder="e.g. Lower Hutt, plus Wellington city">
+        </div>
+        <div class="q">
+          <span class="label">How long have you been going?</span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="Trading for" value="Just starting"><span>Just starting</span></label>
+            <label class="chip"><input type="radio" name="Trading for" value="Under 2 years"><span>Under 2 years</span></label>
+            <label class="chip"><input type="radio" name="Trading for" value="2+ years"><span>2+ years</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: CUSTOMERS & OFFER -->
+    <section class="step" data-step="2" data-name="What you sell">
+      <p class="eyebrow">Step 2 · What you sell</p>
+      <h2>Your products, services and customers</h2>
+      <p class="lead">This helps us work out what your website needs to say.</p>
+
+      <div class="q">
+        <label for="services">What are your main products or services?</label>
+        <span class="hint">A quick list is perfect. Prices are helpful if you have them, but not needed.</span>
+        <textarea id="services" name="Products / services" placeholder="e.g. Your main 3–5 services or products"></textarea>
+      </div>
+
+      <div class="q">
+        <label for="customers">Who are your best customers?</label>
+        <span class="hint">Who do you love working with, or who buys from you most?</span>
+        <textarea id="customers" name="Ideal customers" rows="3" placeholder="e.g. Local homeowners, busy parents, small businesses"></textarea>
+      </div>
+
+      <div class="q">
+        <label for="different">Why do people choose you over someone else?</label>
+        <span class="hint">What do customers say they like about you?</span>
+        <textarea id="different" name="What makes us different" rows="3" placeholder="e.g. Fast replies, friendly service, great reviews, years of experience"></textarea>
+      </div>
+
+      <div class="q">
+        <label for="faqs">What do customers usually ask before they buy?</label>
+        <span class="hint">These often become the most useful parts of a website.</span>
+        <textarea id="faqs" name="Common customer questions" rows="3" placeholder="e.g. How much does it cost? How soon can you start? What areas do you cover?"></textarea>
+      </div>
+    </section>
+
+    <!-- STEP 3: WEBSITE GOALS -->
+    <section class="step" data-step="3" data-name="What it should do">
+      <p class="eyebrow">Step 3 · What the website should do</p>
+      <h2>What do you want visitors to do?</h2>
+      <p class="lead">Pick as many as you like.</p>
+
+      <div class="q">
+        <span class="label">When someone lands on your site, you'd like them to…</span>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="Visitor actions" value="Call or text"><span>Call or text</span></label>
+          <label class="chip"><input type="checkbox" name="Visitor actions" value="Request a quote"><span>Request a quote</span></label>
+          <label class="chip"><input type="checkbox" name="Visitor actions" value="Book online"><span>Book online</span></label>
+          <label class="chip"><input type="checkbox" name="Visitor actions" value="Place an order"><span>Place an order</span></label>
+          <label class="chip"><input type="checkbox" name="Visitor actions" value="Buy online (shop)"><span>Buy online (shop)</span></label>
+          <label class="chip"><input type="checkbox" name="Visitor actions" value="Visit us (map and hours)"><span>Visit us (map and hours)</span></label>
+          <label class="chip"><input type="checkbox" name="Visitor actions" value="See our menu or price list"><span>See our menu or price list</span></label>
+          <label class="chip"><input type="checkbox" name="Visitor actions" value="See our work (gallery)"><span>See our work (gallery)</span></label>
+          <label class="chip"><input type="checkbox" name="Visitor actions" value="Join a mailing list"><span>Join a mailing list</span></label>
+          <label class="chip"><input type="checkbox" name="Visitor actions" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="label">Do you already have a website?</span>
+        <div class="chips" data-toggle="siteUrlWrap" data-show-values="Yes, it needs a refresh|Yes, but I want to start over">
+          <label class="chip"><input type="radio" name="Existing website" value="No"><span>No</span></label>
+          <label class="chip"><input type="radio" name="Existing website" value="Yes, it needs a refresh"><span>Yes, it needs a refresh</span></label>
+          <label class="chip"><input type="radio" name="Existing website" value="Yes, but I want to start over"><span>Yes, but I want to start over</span></label>
+        </div>
+        <div class="reveal" id="siteUrlWrap">
+          <input type="text" name="Current website address" placeholder="e.g. www.mybusiness.co.nz">
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="label">Do you have a domain name (web address)?</span>
+        <span class="hint">That's the www.yourbusiness.co.nz part. No stress if you don't, we can help.</span>
+        <div class="chips" data-toggle="domainWrap" data-show-values="Yes">
+          <label class="chip"><input type="radio" name="Domain" value="Yes"><span>Yes</span></label>
+          <label class="chip"><input type="radio" name="Domain" value="No"><span>No</span></label>
+          <label class="chip"><input type="radio" name="Domain" value="Not sure"><span>Not sure</span></label>
+        </div>
+        <div class="reveal" id="domainWrap">
+          <input type="text" name="Domain name" placeholder="e.g. yourbusiness.co.nz">
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: CONTENT -->
+    <section class="step" data-step="4" data-name="What you have">
+      <p class="eyebrow">Step 4 · What you've got already</p>
+      <h2>What content do you already have?</h2>
+      <p class="lead">Tick whatever you've got, even if it's rough or just on your phone.</p>
+
+      <div class="q">
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="Content we have" value="Logo"><span>Logo</span></label>
+          <label class="chip"><input type="checkbox" name="Content we have" value="Photos of our work or products"><span>Photos of our work or products</span></label>
+          <label class="chip"><input type="checkbox" name="Content we have" value="Photos of me or the team"><span>Photos of me or the team</span></label>
+          <label class="chip"><input type="checkbox" name="Content we have" value="Written 'about us' text"><span>Written 'about us' text</span></label>
+          <label class="chip"><input type="checkbox" name="Content we have" value="Customer reviews"><span>Customer reviews</span></label>
+          <label class="chip"><input type="checkbox" name="Content we have" value="Menu or price list"><span>Menu or price list</span></label>
+          <label class="chip"><input type="checkbox" name="Content we have" value="Videos"><span>Videos</span></label>
+          <label class="chip"><input type="checkbox" name="Content we have" value="Facebook / Instagram page"><span>Facebook / Instagram page</span></label>
+          <label class="chip"><input type="checkbox" name="Content we have" value="Google Business Profile"><span>Google Business Profile</span></label>
+          <label class="chip"><input type="checkbox" name="Content we have" value="Nothing yet"><span>Nothing yet</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label for="socials">Links to your social pages or Google listing</label>
+        <span class="hint">Optional. These help us see your work and what customers already say.</span>
+        <textarea id="socials" name="Social / Google links" rows="2" placeholder="e.g. facebook.com/yourbusiness"></textarea>
+      </div>
+
+      <div class="q">
+        <label for="shareLink">Got photos or files in a folder? Share a link</label>
+        <span class="hint">Optional. A Google Drive, Dropbox or OneDrive link works. You can also just send them later.</span>
+        <input type="text" id="shareLink" name="Shared files link" placeholder="Paste a link here">
+      </div>
+
+      <div class="q">
+        <span class="label">Who'll write the words on the website?</span>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="Website words" value="Please write them for me"><span>Please write them for me</span></label>
+          <label class="chip"><input type="radio" name="Website words" value="I'll write them"><span>I'll write them</span></label>
+          <label class="chip"><input type="radio" name="Website words" value="A bit of both"><span>A bit of both</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: LOOK & FEEL -->
+    <section class="step" data-step="5" data-name="Look and feel">
+      <p class="eyebrow">Step 5 · Look and feel</p>
+      <h2>How should it look and feel?</h2>
+      <p class="lead">No design knowledge needed. Gut feel is great.</p>
+
+      <div class="q">
+        <span class="label">Do you have a logo?</span>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="Logo" value="Yes, I'm happy with it"><span>Yes, I'm happy with it</span></label>
+          <label class="chip"><input type="radio" name="Logo" value="Yes, but it needs a tidy-up"><span>Yes, but it needs a tidy-up</span></label>
+          <label class="chip"><input type="radio" name="Logo" value="No, I need one"><span>No, I need one</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="label">Do you have brand colours?</span>
+        <div class="chips" data-toggle="colourWrap" data-show-values="Yes, set colours|Some ideas">
+          <label class="chip"><input type="radio" name="Brand colours" value="Yes, set colours"><span>Yes, set colours</span></label>
+          <label class="chip"><input type="radio" name="Brand colours" value="Some ideas"><span>Some ideas</span></label>
+          <label class="chip"><input type="radio" name="Brand colours" value="No idea yet"><span>No idea yet</span></label>
+        </div>
+        <div class="reveal" id="colourWrap">
+          <span class="hint">Tap a square to pick a colour (optional), or describe them below.</span>
+          <div class="colours">
+            <label><input type="color" name="Colour 1" value="#16233f" data-touched="0">Main</label>
+            <label><input type="color" name="Colour 2" value="#f28a1e" data-touched="0">Accent</label>
+            <label><input type="color" name="Colour 3" value="#f6f4f0" data-touched="0">Background</label>
+          </div>
+          <input type="text" name="Colours described" placeholder="e.g. navy and white, or earthy greens" style="margin-top:12px">
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="label">Which words fit the feel you're after?</span>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="Style" value="Clean and modern"><span>Clean and modern</span></label>
+          <label class="chip"><input type="checkbox" name="Style" value="Warm and friendly"><span>Warm and friendly</span></label>
+          <label class="chip"><input type="checkbox" name="Style" value="Bold and confident"><span>Bold and confident</span></label>
+          <label class="chip"><input type="checkbox" name="Style" value="Premium / high-end"><span>Premium / high-end</span></label>
+          <label class="chip"><input type="checkbox" name="Style" value="Fun and playful"><span>Fun and playful</span></label>
+          <label class="chip"><input type="checkbox" name="Style" value="Rustic / natural"><span>Rustic / natural</span></label>
+          <label class="chip"><input type="checkbox" name="Style" value="Dark and moody"><span>Dark and moody</span></label>
+          <label class="chip"><input type="checkbox" name="Style" value="Down-to-earth / practical"><span>Down-to-earth / practical</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="label">Any websites you like?</span>
+        <span class="hint">They don't have to be in your industry. Tell us what you like about each one, even if it's just "nice photos".</span>
+        <div class="site-row"><input type="text" name="Liked site 1" placeholder="Website address"><input type="text" name="Liked site 1 – what I like" placeholder="What do you like about it?"></div>
+        <div class="site-row"><input type="text" name="Liked site 2" placeholder="Website address"><input type="text" name="Liked site 2 – what I like" placeholder="What do you like about it?"></div>
+        <div class="site-row"><input type="text" name="Liked site 3" placeholder="Website address"><input type="text" name="Liked site 3 – what I like" placeholder="What do you like about it?"></div>
+      </div>
+
+      <div class="q">
+        <label for="dislike">Anything you definitely don't want?</label>
+        <textarea id="dislike" name="Don't want" rows="2" placeholder="e.g. Too much text, cluttered pages, obvious stock photos"></textarea>
+      </div>
+    </section>
+
+    <!-- STEP 6: TIMING -->
+    <section class="step" data-step="6" data-name="Timing">
+      <p class="eyebrow">Step 6 · Timing and extras</p>
+      <h2>When do you need it?</h2>
+      <p class="lead">Ballpark answers are fine.</p>
+
+      <div class="q">
+        <span class="label">When would you like the website live?</span>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="Timeframe" value="As soon as possible"><span>As soon as possible</span></label>
+          <label class="chip"><input type="radio" name="Timeframe" value="Within a month"><span>Within a month</span></label>
+          <label class="chip"><input type="radio" name="Timeframe" value="In 1–3 months"><span>In 1–3 months</span></label>
+          <label class="chip"><input type="radio" name="Timeframe" value="No fixed date"><span>No fixed date</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label for="keyDate">Is there a date it needs to be ready for?</label>
+        <span class="hint">e.g. an opening night, a market, a busy season.</span>
+        <input type="text" id="keyDate" name="Key date" placeholder="Optional">
+      </div>
+
+      <div class="q">
+        <label for="budget">Do you have a budget in mind?</label>
+        <span class="hint">Totally fine to leave this blank or say "not sure". It just helps us suggest the right option.</span>
+        <input type="text" id="budget" name="Budget" placeholder="e.g. Not sure yet">
+      </div>
+
+      <div class="q">
+        <span class="label">Would help with any of these be useful down the track?</span>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="Interested in" value="Getting found on Google"><span>Getting found on Google</span></label>
+          <label class="chip"><input type="checkbox" name="Interested in" value="Updates and changes to the site"><span>Updates and changes to the site</span></label>
+          <label class="chip"><input type="checkbox" name="Interested in" value="Online bookings or enquiries"><span>Online bookings or enquiries</span></label>
+          <label class="chip"><input type="checkbox" name="Interested in" value="Following up enquiries automatically"><span>Following up enquiries automatically</span></label>
+          <label class="chip"><input type="checkbox" name="Interested in" value="Getting more reviews"><span>Getting more reviews</span></label>
+          <label class="chip"><input type="checkbox" name="Interested in" value="Just the website for now"><span>Just the website for now</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label for="anythingElse">Anything else you'd like us to know?</label>
+        <textarea id="anythingElse" name="Anything else" rows="3" placeholder="Ideas, worries, questions – all welcome"></textarea>
+      </div>
+    </section>
+
+    <!-- STEP 7: CONTACT -->
+    <section class="step" data-step="7" data-name="Your details">
+      <p class="eyebrow">Step 7 · Your details</p>
+      <h2>Last step: how do we reach you?</h2>
+      <p class="lead">We'll read your answers and get in touch to set up a relaxed chat about your website.</p>
+
+      <div class="row two">
+        <div class="q">
+          <label for="cName">Your name *</label>
+          <input type="text" id="cName" name="Name" autocomplete="name" required>
+          <div class="err" id="errName">Please add your name.</div>
+        </div>
+        <div class="q">
+          <span class="label">Best way to reach you</span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="Preferred contact" value="Phone call"><span>Call</span></label>
+            <label class="chip"><input type="radio" name="Preferred contact" value="Text"><span>Text</span></label>
+            <label class="chip"><input type="radio" name="Preferred contact" value="Email"><span>Email</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="row two">
+        <div class="q">
+          <label for="cEmail">Email</label>
+          <input type="email" id="cEmail" name="email" autocomplete="email" inputmode="email">
+        </div>
+        <div class="q">
+          <label for="cPhone">Phone</label>
+          <input type="tel" id="cPhone" name="Phone" autocomplete="tel" inputmode="tel">
+        </div>
+      </div>
+      <div class="err" id="errContact" style="margin:-12px 0 16px">Please add an email or a phone number so we can get back to you.</div>
+
+      <div class="q">
+        <label class="consent"><input type="checkbox" id="consent" name="Consent to contact" value="Yes">
+          <span>I'm happy for Loop Digital to contact me about my website.</span></label>
+        <div class="err" id="errConsent">Please tick this so we can get in touch.</div>
+      </div>
+
+      <p class="privacy">We collect these details from you directly, and only use them to talk with you about your website. We don't share or sell them. You can ask us to see, correct or delete your details at any time by emailing <a href="mailto:stu@loopdigital.co.nz">stu@loopdigital.co.nz</a>.</p>
+    </section>
+
+    <!-- STEP 8: DONE -->
+    <section class="step" data-step="8" data-name="Done">
+      <div class="demo-banner" id="demoBanner">Demo mode: nothing was sent.</div>
+      <div class="done-icon"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>Thanks<span id="thanksName"></span>, that's a great start</h2>
+      <p class="lead">We'll read through your answers and be in touch to set up a chat. In the meantime, have a think about any photos you'd like on the site, and keep an eye out for websites you like.</p>
+      <p style="font-weight:700;margin:0">Here's a copy of what you sent:</p>
+      <div class="summary" id="summary"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-ghost" id="copyBtn">Copy my answers</button>
+        <button type="button" class="btn btn-link" id="restartBtn">Start again</button>
+      </div>
+    </section>
+
+    <div class="nav" id="nav" hidden>
+      <button type="button" class="btn btn-ghost" id="backBtn">← Back</button>
+      <div class="right">
+        <button type="button" class="btn-link" id="skipBtn">Skip for now</button>
+        <button type="button" class="btn btn-primary" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </form>
+
+  <footer>Loop Digital · Wellington, New Zealand · <a href="https://loopdigital.co.nz">loopdigital.co.nz</a></footer>
+</div>
+
+<script>
+/* ============================================================
+   SETTINGS – change these before putting it on the live site
+   ------------------------------------------------------------
+   WEB3FORMS_KEY: your Web3Forms access key (same service as the
+   holding-page form). Leave as-is to run in demo mode, where
+   nothing is sent and the answers just show on screen.
+   Later you can swap SUBMIT_URL for a GoHighLevel webhook.
+   ============================================================ */
+const WEB3FORMS_KEY = "9fe4fd09-a7c0-40fd-8af7-f7cc6954f766";
+const SUBMIT_URL = "https://api.web3forms.com/submit";
+const STORAGE_KEY = "loop-website-starter-v1";
+
+const form = document.getElementById('wizard');
+const steps = [...form.querySelectorAll('.step')];
+const LAST_Q = 7, DONE = 8;
+let current = 0;
+
+/* Examples change depending on the business type they pick */
+const examples = {
+  "Something else": {name:"e.g. Harbourside Plumbing", one:"e.g. We help [who] with [what] in [where]", serv:"e.g. Your main 3–5 services or products", cust:"e.g. Local homeowners, busy parents, small businesses", diff:"e.g. Fast replies, friendly service, great reviews, years of experience", faq:"e.g. How much does it cost? How soon can you start? What areas do you cover?"},
+  "Automotive": {name:"e.g. Eastside Auto Services", one:"e.g. Car servicing, WOFs and repairs in Petone", serv:"e.g. WOFs, servicing, brakes, tyres, diagnostics", cust:"e.g. Local families, fleet and tradie vans", diff:"e.g. Honest quotes, courtesy car, quick turnaround", faq:"e.g. Can I book online? How long will it take?"},
+  "Fitness or coaching": {name:"e.g. Strong Start PT", one:"e.g. Small-group strength training for busy adults", serv:"e.g. 1:1 coaching, group classes, online programmes", cust:"e.g. Beginners and people getting back into fitness", diff:"e.g. Small groups, real results, no judgement", faq:"e.g. Is there a free trial? What times are classes?"},
+  "Pets and animals": {name:"e.g. Happy Paws Grooming", one:"e.g. Dog grooming and daycare in the Hutt Valley", serv:"e.g. Full grooms, wash and tidy, daycare, walks", cust:"e.g. Busy dog owners who work full time", diff:"e.g. Calm handling, small groups, photo updates", faq:"e.g. Do you take puppies? What vaccinations are needed?"},
+  "Creative or events": {name:"e.g. Golden Hour Photography", one:"e.g. Wedding and family photography around Wellington", serv:"e.g. Weddings, family shoots, events, headshots", cust:"e.g. Engaged couples and young families", diff:"e.g. Relaxed natural style, fast turnaround", faq:"e.g. What's included? Do you travel? How do I book?"},
+  "Accommodation or tourism": {name:"e.g. Kapiti Coast Retreat", one:"e.g. Two beachfront cottages on the Kapiti Coast", serv:"e.g. Weekend stays, midweek deals, gift vouchers", cust:"e.g. Couples and small families from Wellington", diff:"e.g. Right on the beach, pet-friendly, quiet", faq:"e.g. Is it available on my dates? Can I bring my dog?"},
+  "Tradie / home services": {name:"e.g. Hutt Valley Sparkies", one:"e.g. Residential electrician: rewires, heat pumps and switchboard upgrades", serv:"e.g. Rewires, heat pump installs, EV chargers, fault finding", cust:"e.g. Homeowners and landlords in the Hutt Valley", diff:"e.g. We turn up on time and tidy up after ourselves", faq:"e.g. Do you do free quotes? How soon can you come?"},
+  "Food, baking or catering": {name:"e.g. Sweet Layers Cakes", one:"e.g. Custom celebration cakes made to order in the Hutt Valley", serv:"e.g. Wedding cakes, birthday cakes, cupcake boxes, dessert tables", cust:"e.g. Parents planning kids' birthdays, couples planning weddings", diff:"e.g. Fully custom designs, gluten-free options", faq:"e.g. How far ahead do I need to order? Do you deliver?"},
+  "Bar, café or restaurant": {name:"e.g. The Copper Fox", one:"e.g. Small cocktail bar with live music on weekends", serv:"e.g. Cocktails, craft beer, bar snacks, private functions", cust:"e.g. After-work groups, date nights, birthday parties", diff:"e.g. Great cocktails, relaxed vibe, local bands", faq:"e.g. Can I book a table? Do you host private functions?"},
+  "Health, beauty or wellness": {name:"e.g. Calm Studio", one:"e.g. Massage and skincare clinic in Petone", serv:"e.g. Relaxation massage, facials, gift vouchers", cust:"e.g. Busy people who want to unwind", diff:"e.g. Qualified therapists, easy online booking", faq:"e.g. How long is a session? Is there parking?"},
+  "Shop / products": {name:"e.g. Driftwood & Co", one:"e.g. Handmade homewares, sold online and at local markets", serv:"e.g. Candles, ceramics, gift boxes", cust:"e.g. People looking for unique NZ-made gifts", diff:"e.g. Everything handmade locally", faq:"e.g. Do you ship? Can I return it?"},
+  "Professional services": {name:"e.g. Clear Books Ltd", one:"e.g. Bookkeeping for small businesses and sole traders", serv:"e.g. Bookkeeping, GST returns, payroll", cust:"e.g. Tradies and small business owners", diff:"e.g. Plain-English advice, fixed monthly fees", faq:"e.g. What software do you use? How much does it cost?"}
+};
+function applyExamples(type){
+  const e = examples[type]; if(!e) return;
+  const set = (id,v)=>{const el=document.getElementById(id); if(el) el.placeholder=v;};
+  set('bizName',e.name); set('oneLiner',e.one); set('services',e.serv);
+  set('customers',e.cust); set('different',e.diff); set('faqs',e.faq);
+}
+
+/* Show/hide follow-up boxes (e.g. "Yes" -> show website address) */
+function updateReveals(){
+  form.querySelectorAll('[data-toggle]').forEach(group=>{
+    const target = document.getElementById(group.dataset.toggle);
+    const show = group.dataset.showValues.split('|');
+    const checked = group.querySelector('input:checked');
+    target.classList.toggle('show', !!checked && show.includes(checked.value));
+  });
+}
+
+/* ---------- Navigation ---------- */
+function go(n){
+  current = Math.max(0, Math.min(DONE, n));
+  steps.forEach(s=>s.classList.toggle('active', +s.dataset.step===current));
+  const inQuestions = current>=1 && current<=LAST_Q;
+  document.getElementById('progress').hidden = !inQuestions;
+  document.getElementById('nav').hidden = !inQuestions;
+  if(inQuestions){
+    document.getElementById('stepLabel').textContent = `Step ${current} of ${LAST_Q}`;
+    document.getElementById('stepName').textContent = steps[current].dataset.name;
+    document.getElementById('barFill').style.width = (current/LAST_Q*100)+'%';
+    document.getElementById('skipBtn').style.display = current===LAST_Q ? 'none' : '';
+    document.getElementById('nextBtn').textContent = current===LAST_Q ? 'Send my answers' : 'Next →';
+  }
+  document.getElementById('saveNote').style.visibility = current===DONE ? 'hidden' : 'visible';
+  save();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+form.querySelector('[data-next]').addEventListener('click',()=>go(1));
+document.getElementById('backBtn').addEventListener('click',()=>go(current-1));
+document.getElementById('skipBtn').addEventListener('click',()=>go(current+1));
+document.getElementById('nextBtn').addEventListener('click',()=>{
+  if(current===LAST_Q){ submit(); } else { go(current+1); }
+});
+form.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('keydown',e=>{
+  if(e.key==='Enter' && e.target.tagName==='INPUT' && e.target.type!=='checkbox' && e.target.type!=='radio'){ e.preventDefault(); }
+});
+
+/* ---------- Collect answers ---------- */
+function collect(){
+  const out = {}; // label -> value (string)
+  form.querySelectorAll('input,textarea').forEach(el=>{
+    const n = el.name; if(!n || n==='botcheck') return;
+    if(el.type==='radio'){ if(el.checked) out[n]=el.value; return; }
+    if(el.type==='checkbox'){ if(el.checked) out[n] = out[n] ? out[n]+', '+el.value : el.value; return; }
+    if(el.type==='color'){ if(el.dataset.touched==='1' && document.getElementById('colourWrap').classList.contains('show')) out[n]=el.value; return; }
+    const v = el.value.trim(); if(v) out[n]=v;
+  });
+  return out;
+}
+function summaryText(data){
+  const sections = [
+    ["About the business", ["Business name","Business type","What we do","Location / area served","Trading for"]],
+    ["What they sell", ["Products / services","Ideal customers","What makes us different","Common customer questions"]],
+    ["Website goals", ["Visitor actions","Existing website","Current website address","Domain","Domain name"]],
+    ["Content they have", ["Content we have","Social / Google links","Shared files link","Website words"]],
+    ["Look and feel", ["Logo","Brand colours","Colour 1","Colour 2","Colour 3","Colours described","Style","Liked site 1","Liked site 1 – what I like","Liked site 2","Liked site 2 – what I like","Liked site 3","Liked site 3 – what I like","Don't want"]],
+    ["Timing and extras", ["Timeframe","Key date","Budget","Interested in","Anything else"]],
+    ["Contact", ["Name","email","Phone","Preferred contact","Consent to contact"]]
+  ];
+  let txt = "";
+  sections.forEach(([title,keys])=>{
+    const lines = keys.filter(k=>data[k]).map(k=>`• ${k==='email'?'Email':k}: ${data[k]}`);
+    txt += `${title.toUpperCase()}\n` + (lines.length ? lines.join('\n') : '• (skipped)') + '\n\n';
+  });
+  return txt.trim();
+}
+
+/* ---------- Validation on the last step ---------- */
+function validate(){
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const consent = document.getElementById('consent').checked;
+  const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  document.getElementById('errName').classList.toggle('show', !name);
+  const contactErr = document.getElementById('errContact');
+  contactErr.textContent = !emailOk ? "That email address doesn't look quite right." : "Please add an email or a phone number so we can get back to you.";
+  contactErr.classList.toggle('show', !emailOk || (!email && !phone));
+  document.getElementById('errConsent').classList.toggle('show', !consent);
+  return name && emailOk && (email||phone) && consent;
+}
+
+/* ---------- Submit ---------- */
+async function submit(){
+  if(!validate()) return;
+  const data = collect();
+  const text = summaryText(data);
+  const btn = document.getElementById('nextBtn');
+  const demo = WEB3FORMS_KEY.startsWith('[');
+
+  if(form.botcheck.value) return; // spam bot filled the hidden box
+
+  if(!demo){
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try{
+      const res = await fetch(SUBMIT_URL,{
+        method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Website Starter: ${data['Business name']||data['Name']}`,
+          from_name: 'Loop Digital Website Starter',
+          name: data['Name'], email: data['email'] || '', replyto: data['email'] || '',
+          message: text, ...data
+        })
+      });
+      const json = await res.json();
+      if(!json.success) throw new Error(json.message||'Failed');
+    }catch(err){
+      btn.disabled = false; btn.textContent = 'Send my answers';
+      const e = document.getElementById('errConsent');
+      e.textContent = "Sorry, that didn't send. Please try again, or email us at stu@loopdigital.co.nz.";
+      e.classList.add('show');
+      return;
+    }
+    btn.disabled = false;
+  }
+
+  document.getElementById('demoBanner').classList.toggle('show', demo);
+  document.getElementById('thanksName').textContent = data['Name'] ? ', ' + data['Name'].split(' ')[0] : '';
+  document.getElementById('summary').textContent = text;
+  clearSaved();
+  go(DONE);
+}
+
+document.getElementById('copyBtn').addEventListener('click',async e=>{
+  const b = e.currentTarget;
+  try{ await navigator.clipboard.writeText(document.getElementById('summary').textContent); b.textContent='Copied ✓'; }
+  catch{ b.textContent='Select the text above to copy'; }
+  setTimeout(()=>b.textContent='Copy my answers',2500);
+});
+document.getElementById('restartBtn').addEventListener('click',()=>{ form.reset(); resetColours(); updateReveals(); go(0); });
+
+/* ---------- Save progress in this browser (optional nicety) ---------- */
+function save(){
+  try{
+    const fields = {};
+    form.querySelectorAll('input,textarea').forEach((el,i)=>{
+      if(el.type==='radio'||el.type==='checkbox') fields[i]=el.checked;
+      else if(el.name!=='botcheck') fields[i]=[el.value, el.dataset.touched||''];
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({step: current===DONE?0:current, fields}));
+  }catch(e){}
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY); if(!raw) return 0;
+    const {step, fields} = JSON.parse(raw);
+    form.querySelectorAll('input,textarea').forEach((el,i)=>{
+      if(!(i in fields)) return;
+      if(el.type==='radio'||el.type==='checkbox') el.checked = fields[i];
+      else if(Array.isArray(fields[i])){ el.value = fields[i][0]; if(fields[i][1]) el.dataset.touched = fields[i][1]; }
+    });
+    return step||0;
+  }catch(e){ return 0; }
+}
+function clearSaved(){ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){} }
+function resetColours(){ form.querySelectorAll('input[type=color]').forEach(c=>c.dataset.touched='0'); }
+
+form.addEventListener('change',e=>{
+  if(e.target.name==='Business type') applyExamples(e.target.value);
+  if(e.target.type==='color') e.target.dataset.touched='1';
+  // "Nothing yet" / "Not sure yet" / "Just the website" clear the other ticks in their group
+  if(e.target.type==='checkbox' && e.target.checked){
+    const exclusive = ['Nothing yet','Not sure yet','Just the website for now'];
+    const group = form.querySelectorAll(`input[type=checkbox][name="${e.target.name}"]`);
+    group.forEach(cb=>{
+      if(cb===e.target) return;
+      if(exclusive.includes(e.target.value) || exclusive.includes(cb.value)) cb.checked=false;
+    });
+  }
+  updateReveals(); save();
+});
+form.addEventListener('input',()=>save());
+
+/* Start */
+const resumeAt = load();
+const pickedType = form.querySelector('input[name="Business type"]:checked');
+if(pickedType) applyExamples(pickedType.value);
+updateReveals();
+go(resumeAt);
+</script>
+</body>
+</html>
