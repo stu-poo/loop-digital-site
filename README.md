@@ -21,6 +21,10 @@ Not in this repo: `preview/` (client demo pages with client photos) stays on the
    - The script backs up the live site to `/root/loop-site-backups/<timestamp>` before copying, and fixes
      folder permissions so nginx can read everything.
 
+## Cache busting
+Pages load `styles.css?v=YYYYMMDD` and `site.js?v=YYYYMMDD`. When you change either file, bump the date in
+`index.html`, `work.html` and `thanks.html` so returning visitors get the new version.
+
 ## Work page images
 16:10 JPGs, 1200×750, named to match each card's `data-img`, with 1600×1000 versions in `img/work/large/`
 for the click-to-enlarge viewer.
