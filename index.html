@@ -3,9 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Loop Digital | Websites and automations for NZ service businesses</title>
-  <meta name="description" content="Loop Digital builds websites, automations, apps and dashboards that help NZ service businesses win more work with less admin. Free mockup in 48 hours.">
+  <title>Loop Digital | Websites &amp; Automations for NZ Businesses</title>
+  <meta name="description" content="Loop Digital is a Wellington agency building websites, automations, apps and dashboards that help NZ service businesses win more work with less admin. Free mockup in 48 hours.">
   <link rel="canonical" href="https://loopdigital.co.nz/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#14213d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Loop Digital">
+  <meta property="og:locale" content="en_NZ">
+  <meta property="og:url" content="https://loopdigital.co.nz/">
+  <meta property="og:title" content="Loop Digital | Websites &amp; Automations for NZ Businesses">
+  <meta property="og:description" content="Websites, automations, apps and dashboards that help NZ service businesses win more work with less admin.">
+  <meta property="og:image" content="https://loopdigital.co.nz/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Loop Digital: websites, automations and apps for NZ businesses">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,12 +26,57 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Loop Digital",
-    "url": "https://loopdigital.co.nz/",
-    "areaServed": ["New Zealand", "Australia"],
-    "address": { "@type": "PostalAddress", "addressLocality": "Wellington", "addressCountry": "NZ" },
-    "description": "Websites, automations, apps and dashboards for NZ service businesses."
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://loopdigital.co.nz/#website",
+        "url": "https://loopdigital.co.nz/",
+        "name": "Loop Digital",
+        "alternateName": ["LoopDigital", "Loop Digital NZ"],
+        "inLanguage": "en-NZ",
+        "publisher": { "@id": "https://loopdigital.co.nz/#business" }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://loopdigital.co.nz/#business",
+        "name": "Loop Digital",
+        "alternateName": ["LoopDigital", "Loop Digital NZ"],
+        "url": "https://loopdigital.co.nz/",
+        "logo": "https://loopdigital.co.nz/img/logo.png",
+        "image": "https://loopdigital.co.nz/img/og-image.png",
+        "description": "Wellington digital agency building websites, local SEO, automations, apps and dashboards for NZ service businesses.",
+        "email": "hello@loopdigital.co.nz",
+        "telephone": "+642102352217",
+        "address": { "@type": "PostalAddress", "addressLocality": "Wellington", "addressRegion": "Wellington", "addressCountry": "NZ" },
+        "areaServed": [{ "@type": "Country", "name": "New Zealand" }, { "@type": "Country", "name": "Australia" }],
+        "foundingDate": "2026-11",
+        "founder": { "@type": "Person", "name": "Stu Fraser" },
+        "knowsAbout": ["Website design", "Local SEO", "Google Business Profile", "Marketing automation", "CRM", "Custom business apps", "AI automation"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Loop Digital packages",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Front Door", "description": "Custom website, local SEO foundations and Google Business Profile setup, with hosting and care plan." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fully Booked", "description": "Everything in Front Door plus one system for enquiries, texts, bookings and reviews, missed-call text-back and automatic follow-ups." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Growth", "description": "Fully Booked plus ongoing local SEO or managed Google and Meta ads." } }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://loopdigital.co.nz/#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "What's in the free mockup?", "acceptedAnswer": { "@type": "Answer", "text": "A real design of the first thing we'd build for you, usually your homepage, but it could be an app screen or a dashboard. It's yours to keep, with no obligation." } },
+          { "@type": "Question", "name": "Who owns the website and accounts?", "acceptedAnswer": { "@type": "Answer", "text": "You do. Your domain, hosting and business accounts are set up in your name." } },
+          { "@type": "Question", "name": "Do you guarantee Google rankings?", "acceptedAnswer": { "@type": "Answer", "text": "No, and be wary of anyone who does. We guarantee what we control: going live on time, replying to your enquiries fast, and doing the work properly every month." } },
+          { "@type": "Question", "name": "What does the monthly fee cover?", "acceptedAnswer": { "@type": "Answer", "text": "Hosting, updates, fixes, and the tools in your package. You won't get surprise hourly bills." } },
+          { "@type": "Question", "name": "What happens after the 12-month minimum on the $0 upfront plan?", "acceptedAnswer": { "@type": "Answer", "text": "It carries on month to month, and you can cancel with 30 days' notice." } },
+          { "@type": "Question", "name": "What do I need to give you?", "acceptedAnswer": { "@type": "Answer", "text": "Your logo, a few photos of your work, and 20 minutes to answer our questions. We write the words from your answers." } },
+          { "@type": "Question", "name": "Can you build a custom app or dashboard?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Field apps, route planners, fleet tracking, property management, rosters and dashboards are all on our work page. We quote these as fixed-price projects." } },
+          { "@type": "Question", "name": "Where do you work?", "acceptedAnswer": { "@type": "Answer", "text": "We're based in Wellington and work with businesses across New Zealand and Australia." } }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -26,7 +84,7 @@
 
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Loop Digital home">
+    <a class="logo" href="/" aria-label="Loop Digital home">
       <svg viewBox="0 0 100 56" aria-hidden="true"><path class="loop-path" d="M50 28 C38 8, 8 8, 8 28 S38 48, 50 28 S92 8, 92 28 S62 48, 50 28 Z"/><path class="loop-sweep" d="M50 28 C38 8, 8 8, 8 28 S38 48, 50 28 S92 8, 92 28 S62 48, 50 28 Z"/></svg>
       <strong>Loop</strong><span>Digital</span>
     </a>
@@ -35,6 +93,7 @@
       <a href="#services">What we do</a>
       <a href="work.html">Our work</a>
       <a href="#packages">Packages</a>
+      <a href="#about">About</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn-small" href="#contact">Get your free mockup</a>
     </nav>
@@ -261,6 +320,21 @@
   </div>
 </section>
 
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap grid g2" style="align-items:center; gap:50px;">
+    <div>
+      <span class="eyebrow">About Loop Digital</span>
+      <h2>A Wellington agency for businesses that do the work</h2>
+    </div>
+    <div>
+      <p class="lead">Loop Digital was founded in Wellington in November 2026 by Stu Fraser. Stu's background is marketing, SEO and IT support, and he has built websites and business systems for years.</p>
+      <p>We build websites, local SEO, automations, apps and dashboards for New Zealand service businesses, and keep improving them every month. You deal with a real person in Wellington, on fixed prices, and you own everything we set up.</p>
+      <p>Call or text <a href="tel:+642102352217"><strong>021 0235 2217</strong></a> or email <a href="mailto:hello@loopdigital.co.nz">hello@loopdigital.co.nz</a>.</p>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section id="faq">
   <div class="wrap" style="max-width:820px;">
@@ -317,6 +391,7 @@
         <li><span>2</span>We look at your website, Google listing and how enquiries are handled.</li>
         <li><span>3</span>You get your mockup and plan within 48 hours, with no obligation.</li>
       </ul>
+      <p style="margin-top:20px;">Rather talk? Call or text <a href="tel:+642102352217"><strong>021 0235 2217</strong></a>.</p>
     </div>
     <form class="enquiry" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="9fe4fd09-a7c0-40fd-8af7-f7cc6954f766">
@@ -342,8 +417,8 @@
 
 <footer class="site">
   <div class="wrap">
-    <div>Loop Digital, Wellington, New Zealand · <a href="mailto:hello@loopdigital.co.nz">hello@loopdigital.co.nz</a></div>
-    <div><a href="#services">What we do</a><a href="work.html">Our work</a><a href="#packages">Packages</a><a href="#contact">Contact</a></div>
+    <div>Loop Digital, Wellington, New Zealand · <a href="tel:+642102352217">021 0235 2217</a> · <a href="mailto:hello@loopdigital.co.nz">hello@loopdigital.co.nz</a></div>
+    <div><a href="#services">What we do</a><a href="work.html">Our work</a><a href="#packages">Packages</a><a href="#about">About</a><a href="#contact">Contact</a></div>
   </div>
 </footer>
 

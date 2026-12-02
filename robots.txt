@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /preview/
+Disallow: /thanks.html
+
+Sitemap: https://loopdigital.co.nz/sitemap.xml
