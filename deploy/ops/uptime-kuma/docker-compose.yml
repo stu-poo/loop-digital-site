@@ -1,0 +1,14 @@
+# Uptime monitor for Loop-hosted sites, at https://status.loopdigital.co.nz
+# Same Traefik setup as /docker/loop-site (websecure + letsencrypt).
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.uptime.rule=Host(`status.loopdigital.co.nz`)
+      - traefik.http.routers.uptime.entrypoints=websecure
+      - traefik.http.routers.uptime.tls.certresolver=letsencrypt
+      - traefik.http.services.uptime.loadbalancer.server.port=3001
