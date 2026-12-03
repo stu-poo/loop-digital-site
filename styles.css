@@ -274,3 +274,12 @@ body.lb-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .thumb[role="button"] img { transition: none; } }
 .lb-full { color: var(--gold); font-weight: 600; font-size: 0.9rem; margin-left: 8px; white-space: nowrap; }
+
+/* Nav: keep items on one line; switch to the menu button on narrower screens (more nav items since Dec 2026) */
+nav.main a { white-space: nowrap; }
+@media (max-width: 1100px) {
+  .menu-toggle { display: block; }
+  nav.main { display: none; position: absolute; top: 70px; left: 0; right: 0; background: #fff;
+    flex-direction: column; padding: 20px; border-bottom: 1px solid var(--line); gap: 16px; }
+  nav.main.open { display: flex; }
+}
