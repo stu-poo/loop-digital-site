@@ -291,3 +291,10 @@ nav.main a { white-space: nowrap; }
 .enquiry .form-title { margin: 0 0 14px; }
 .dark .btn-ghost { color: #fff; border-color: rgba(255,255,255,0.5); }
 .dark .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+/* Price table (website care page) */
+.price-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 0 var(--line); }
+.price-table th, .price-table td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.price-table th { background: var(--navy); color: #fff; font-weight: 700; }
+.price-table tr:last-child td { border-bottom: 0; }
+@media (max-width: 680px) { .price-table th:nth-child(3), .price-table td:nth-child(3) { display: none; } }
