@@ -2,7 +2,7 @@
 # Same Traefik setup as /docker/loop-site (websecure + letsencrypt).
 services:
   uptime-kuma:
-    image: louislam/uptime-kuma:1
+    image: louislam/uptime-kuma:2
     restart: unless-stopped
     volumes:
       - ./data:/app/data
