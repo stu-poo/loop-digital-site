@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom Software &amp; Business Tech, Wellington | Loop Digital NZ</title>
+  <meta name="description" content="Tell us what's slowing your business down. Dashboards, automation, AI chatbots, booking systems and websites, built in Wellington. We'll come back within 24 hours with a plan.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://loopdigital.co.nz/custom-software/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20261203b">
+  <style>
+    /* Custom software hero (Deep teal with organic shapes). Scoped to this page. */
+    .cs-hero {
+      --cs-accent: #0f766e; --cs-accent-text: #0f6b64; --cs-accent-soft: #e3f3f0;
+      --cs-heading: #0b2524; --cs-ink: #14211f; --cs-muted: #4f5f5d;
+      --cs-line: #dfe8e6; --cs-chip-line: #cfdcd9; --cs-soft: #f2f7f6;
+      position: relative; overflow: hidden; background: #fff; color: var(--cs-ink);
+      font-family: 'Manrope', system-ui, sans-serif; padding: 72px 0 88px;
+    }
+    .cs-shape { position: absolute; pointer-events: none; }
+    .cs-shape-1 { top: -90px; right: -140px; width: 540px; height: 540px; }
+    .cs-shape-2 { bottom: -150px; left: -130px; width: 500px; height: 500px; }
+    .cs-shape-3 { top: 210px; left: 8%; width: 70px; height: 70px; }
+    .cs-inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 0 22px; display: flex; flex-direction: column; gap: 22px; }
+    .cs-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cs-accent-text); }
+    .cs-hero h1 { margin: 0; font-family: inherit; font-size: clamp(2.3rem, 6vw, 3.9rem); line-height: 1.05; letter-spacing: -0.02em; font-weight: 800; color: var(--cs-heading); }
+    .cs-sub { margin: 0; font-size: 1.19rem; color: var(--cs-muted); }
+    .cs-form { display: flex; flex-direction: column; gap: 22px; margin: 0; }
+    .cs-step { display: flex; flex-direction: column; gap: 22px; border: 0; margin: 0; padding: 0; min-width: 0; }
+    .cs-step[hidden] { display: none; }
+    .cs-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .cs-form textarea, .cs-form input[type=text], .cs-form input[type=email], .cs-form input[type=tel] {
+      width: 100%; box-sizing: border-box; font: inherit; color: var(--cs-ink); background: #fff;
+      border: 2px solid var(--cs-line); border-radius: 14px; padding: 12px 16px; font-size: 17px; min-height: 52px; margin: 0;
+    }
+    .cs-form textarea { min-height: 170px; resize: vertical; padding: 20px 22px; font-size: 18px; line-height: 1.5; border-radius: 16px; }
+    .cs-form textarea::placeholder { color: var(--cs-muted); opacity: 0.8; }
+    .cs-form :focus-visible { outline: 3px solid #14b8a6; outline-offset: 3px; }
+    .cs-ideas { display: flex; flex-direction: column; gap: 10px; }
+    .cs-ideas-label { font-size: 15px; font-weight: 600; color: var(--cs-muted); }
+    .cs-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cs-chip { min-height: 44px; padding: 10px 18px; font: inherit; font-size: 15px; font-weight: 600; color: var(--cs-ink); background: #fff; border: 1.5px solid var(--cs-chip-line); border-radius: 999px; cursor: pointer; }
+    .cs-chip:hover { background: var(--cs-accent-soft); border-color: var(--cs-accent); }
+    .cs-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 6px; }
+    .cs-btn { min-height: 52px; padding: 14px 30px; font: inherit; font-size: 17px; font-weight: 700; color: #fff; background: var(--cs-accent); border: 0; border-radius: 999px; cursor: pointer; }
+    .cs-btn:hover { background: #0b5f59; }
+    .cs-back { min-height: 44px; padding: 8px 4px; font: inherit; font-size: 15px; font-weight: 600; color: var(--cs-accent-text); background: transparent; border: 0; text-decoration: underline; cursor: pointer; }
+    .cs-promise { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; font-size: 17px; font-weight: 800; color: var(--cs-accent-text); background: var(--cs-accent-soft); border: 2px solid var(--cs-accent); border-radius: 999px; }
+    .cs-step-tag { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cs-accent-text); }
+    .cs-step h2 { margin: -8px 0 0; font-family: inherit; font-size: 26px; line-height: 1.25; color: var(--cs-heading); }
+    .cs-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .cs-fields label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: var(--cs-heading); margin: 0; }
+    .cs-error { margin: 0; font-size: 15px; font-weight: 600; color: #b42318; }
+    .cs-privacy { margin: 0; font-size: 14px; color: var(--cs-muted); }
+    .cs-privacy a { color: var(--cs-accent-text); }
+    @media (max-width: 640px) {
+      .cs-hero { padding: 48px 0 64px; }
+      .cs-shape-1 { width: 320px; height: 320px; top: -80px; right: -120px; }
+      .cs-shape-2 { width: 300px; height: 300px; bottom: -120px; left: -120px; }
+      .cs-shape-3 { display: none; }
+      .cs-promise { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Loop Digital home">
+      <svg viewBox="0 0 100 56" aria-hidden="true"><path class="loop-path" d="M50 28 C38 8, 8 8, 8 28 S38 48, 50 28 S92 8, 92 28 S62 48, 50 28 Z"/><path class="loop-sweep" d="M50 28 C38 8, 8 8, 8 28 S38 48, 50 28 S92 8, 92 28 S62 48, 50 28 Z"/></svg>
+      <strong>Loop</strong><span>Digital</span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="main">
+      <a href="/websites-for-tradies/">Websites</a>
+      <a href="/automations/">Automations</a>
+      <a href="/#services">What we do</a>
+      <a href="/work.html">Our work</a>
+      <a href="/#packages">Packages</a>
+      <a href="/#about">About</a>
+      <a class="btn btn-small" href="/#contact">Get my free preview</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="cs-hero" aria-labelledby="cs-title">
+  <svg class="cs-shape cs-shape-1" aria-hidden="true" viewBox="0 0 400 400"><path d="M300 60C370 110 390 210 340 290C290 370 180 390 110 340C30 270 40 150 100 90C160 30 230 10 300 60Z" fill="rgba(15, 118, 110, 0.13)"/></svg>
+  <svg class="cs-shape cs-shape-2" aria-hidden="true" viewBox="0 0 400 400"><path d="M260 50C340 80 380 170 350 250C320 330 230 380 150 350C70 320 20 240 40 160C60 80 180 20 260 50Z" fill="#f6e7d2"/></svg>
+  <svg class="cs-shape cs-shape-3" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(20, 184, 166, 0.35)" stroke-width="8"/></svg>
+
+  <div class="cs-inner">
+    <span class="cs-eyebrow">Custom software</span>
+    <h1 id="cs-title">What do you need help with?</h1>
+    <p class="cs-sub">We bring your ideas to life. Business, technology and marketing solutions are our passion.</p>
+
+    <form class="cs-form" id="cs-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="9fe4fd09-a7c0-40fd-8af7-f7cc6954f766">
+      <input type="hidden" name="subject" value="New custom software enquiry">
+      <input type="hidden" name="from_name" value="Loop Digital website">
+      <input type="hidden" name="redirect" value="https://loopdigital.co.nz/thanks.html">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+      <fieldset class="cs-step" id="cs-step-1">
+        <legend class="cs-visually-hidden">Step 1 of 2: what you need</legend>
+        <label for="cs-need" class="cs-visually-hidden">Describe what you need help with</label>
+        <textarea id="cs-need" name="need" required placeholder="Describe the problem, or the solution you need."></textarea>
+        <div class="cs-ideas">
+          <span class="cs-ideas-label" id="cs-ideas-label">Not sure? Start with one:</span>
+          <div class="cs-chips" role="group" aria-labelledby="cs-ideas-label">
+            <button type="button" class="cs-chip" data-fill="I want one dashboard showing my key business numbers (leads, sales, bookings, reviews) so I can see what is working.">+ Dashboard of my business</button>
+            <button type="button" class="cs-chip" data-fill="I want more enquiries coming in, and more of them turning into paying customers.">+ More paying customers</button>
+            <button type="button" class="cs-chip" data-fill="I want my calendar fully booked, with customers booking themselves in and getting a reminder and a review request after the job.">+ Fully booked calendar</button>
+            <button type="button" class="cs-chip" data-fill="I want to automate work we do by hand, like follow-ups, quotes or invoicing, and connect the apps we already use.">+ Workflow automation</button>
+            <button type="button" class="cs-chip" data-fill="I want an AI chatbot on my website that answers questions and books people in.">+ AI chatbot</button>
+            <button type="button" class="cs-chip" data-fill="I need a website that brings in enquiries.">+ Website</button>
+          </div>
+        </div>
+        <p class="cs-error" id="cs-need-error" role="alert" hidden>Tell us a little about what you need, or pick an idea above.</p>
+        <div class="cs-actions">
+          <button type="button" class="cs-btn" id="cs-next">Next</button>
+          <span class="cs-promise"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>We'll get back to you within 24 hours with a plan</span>
+        </div>
+      </fieldset>
+
+      <fieldset class="cs-step" id="cs-step-2">
+        <legend class="cs-visually-hidden">Step 2 of 2: your details</legend>
+        <span class="cs-step-tag" aria-hidden="true">Step 2 of 2</span>
+        <h2 id="cs-step-2-title" tabindex="-1">Where should we send your plan?</h2>
+        <div class="cs-fields">
+          <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Business name<input type="text" name="business" autocomplete="organization"></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+        </div>
+        <div class="cs-actions">
+          <button type="submit" class="cs-btn">Send my idea</button>
+          <button type="button" class="cs-back" id="cs-back" hidden>Back</button>
+          <span class="cs-promise"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>We'll get back to you within 24 hours with a plan</span>
+        </div>
+        <p class="cs-privacy">We'll only use your details to reply to you. Loop Digital, Wellington, NZ.</p>
+      </fieldset>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>Loop Digital, Wellington, New Zealand · <a href="tel:+642102352217">021 0235 2217</a> · <a href="mailto:info@loopdigital.co.nz">info@loopdigital.co.nz</a></div>
+    <div><a href="/websites-for-tradies/">Websites</a><a href="/automations/">Automations</a><a href="/#services">What we do</a><a href="/work.html">Our work</a><a href="/#packages">Packages</a><a href="/#about">About</a><a href="/#contact">Contact</a></div>
+  </div>
+</footer>
+
+<script src="/site.js?v=20261129"></script>
+<script>
+// Custom software hero: idea chips and the two-step form.
+// Without JavaScript both steps show and the form still posts.
+(function () {
+  var form = document.getElementById('cs-form');
+  if (!form) return;
+  var need = document.getElementById('cs-need');
+  var step1 = document.getElementById('cs-step-1');
+  var step2 = document.getElementById('cs-step-2');
+  var error = document.getElementById('cs-need-error');
+  var title2 = document.getElementById('cs-step-2-title');
+  var back = document.getElementById('cs-back');
+
+  form.querySelectorAll('.cs-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var t = need.value.trim();
+      need.value = t ? t + '\n' + chip.dataset.fill : chip.dataset.fill;
+      error.hidden = true;
+      need.focus();
+    });
+  });
+
+  step2.hidden = true;
+  back.hidden = false;
+
+  document.getElementById('cs-next').addEventListener('click', function () {
+    if (!need.value.trim()) { error.hidden = false; need.focus(); return; }
+    error.hidden = true;
+    step1.hidden = true;
+    step2.hidden = false;
+    title2.focus();
+  });
+
+  back.addEventListener('click', function () {
+    step2.hidden = true;
+    step1.hidden = false;
+    need.focus();
+  });
+
+  form.addEventListener('submit', function (e) {
+    if (!need.value.trim()) {
+      e.preventDefault();
+      step2.hidden = true; step1.hidden = false;
+      error.hidden = false; need.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
