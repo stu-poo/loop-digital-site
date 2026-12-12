@@ -277,7 +277,7 @@ body.lb-open { overflow: hidden; }
 
 /* Nav: keep items on one line; switch to the menu button on narrower screens (more nav items since Dec 2026) */
 nav.main a { white-space: nowrap; }
-@media (min-width: 1181px) { nav.main { gap: 22px; } }
+@media (min-width: 1181px) { nav.main { gap: 22px; } header.site .wrap { max-width: 1180px; } }
 @media (max-width: 1180px) {
   .menu-toggle { display: block; }
   nav.main { display: none; position: absolute; top: 70px; left: 0; right: 0; background: #fff;
