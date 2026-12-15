@@ -337,3 +337,7 @@ nav.main a { white-space: nowrap; }
   .hero-actions .btn { flex: 1 1 auto; text-align: center; }
 }
 .hero-tagline { font-size: clamp(1.15rem, 2.2vw, 1.4rem); font-weight: 700; color: var(--orange-dark); margin: -4px 0 16px; }
+
+.hero-intro { margin-bottom: 28px; }
+.hero .hero-intro .lead { margin: 0 0 14px; }
+.hero .hero-intro .lead:last-child { margin-bottom: 0; }
